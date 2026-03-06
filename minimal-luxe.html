@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karina Zakharash — Minimal Luxe</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fafafa;--black:#1a1a1a;--gray:#999;--light-gray:#e8e8e8;--accent:#2a2a2a}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--black);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden}
+::selection{background:var(--black);color:var(--bg)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:28px 56px;display:flex;justify-content:space-between;align-items:center;background:rgba(250,250,250,.9);backdrop-filter:blur(20px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-color:var(--light-gray)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;letter-spacing:4px;text-transform:uppercase;color:var(--black);text-decoration:none}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;transition:color .3s;font-weight:400}
+.nav-links a:hover{color:var(--black)}
+
+/* HERO */
+.hero{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,7rem);font-weight:300;letter-spacing:6px;text-transform:uppercase;line-height:1;opacity:0;animation:fadeIn 1s ease forwards .2s}
+.hero h1 em{font-style:italic;font-weight:400}
+.hero-sub{font-size:.8rem;letter-spacing:6px;text-transform:uppercase;color:var(--gray);margin-top:24px;opacity:0;animation:fadeIn 1s ease forwards .6s}
+.scroll-indicator{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeIn 1s ease forwards 1s}
+.scroll-indicator span{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gray)}
+.scroll-line{width:1px;height:40px;background:var(--gray);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* FEATURED IMAGE */
+.featured{padding:0 56px 80px;max-width:1400px;margin:0 auto}
+.featured img{width:100%;height:70vh;object-fit:cover;opacity:0;transition:opacity .8s}
+.featured img.loaded{opacity:1}
+
+/* GRID CATEGORIES */
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:0 56px 100px;max-width:1400px;margin:0 auto}
+.cat-card{position:relative;overflow:hidden;aspect-ratio:4/5;cursor:pointer}
+.cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.25,.1,.25,1)}
+.cat-card:hover img{transform:scale(1.05)}
+.cat-card .label{position:absolute;bottom:32px;left:32px;z-index:2}
+.cat-card .label h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:#fff;letter-spacing:2px}
+.cat-card .label span{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.cat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.5));z-index:1}
+
+/* QUOTE */
+.quote{text-align:center;padding:100px 56px;max-width:800px;margin:0 auto}
+.quote blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:300;font-style:italic;line-height:1.5;color:var(--accent)}
+.quote-line{width:40px;height:1px;background:var(--light-gray);margin:0 auto 32px}
+
+/* MASONRY GALLERY */
+.masonry{column-count:3;column-gap:12px;padding:0 56px 100px;max-width:1400px;margin:0 auto}
+.masonry-item{break-inside:avoid;margin-bottom:12px;overflow:hidden}
+.masonry-item img{width:100%;display:block;transition:transform .6s;cursor:pointer}
+.masonry-item:hover img{transform:scale(1.03)}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;max-width:1200px;margin:0 auto;padding:100px 56px;gap:80px;align-items:center}
+.about-img img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.about-text{padding-right:40px}
+.about-text h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;margin-bottom:32px;letter-spacing:2px}
+.about-text p{color:var(--gray);line-height:2;font-size:.9rem;margin-bottom:16px}
+
+/* CONTACT */
+.contact{text-align:center;padding:100px 56px;border-top:1px solid var(--light-gray)}
+.contact h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;margin-bottom:16px}
+.contact p{color:var(--gray);margin-bottom:40px;font-size:.9rem}
+.contact-links{display:flex;justify-content:center;gap:48px}
+.contact-links a{color:var(--black);text-decoration:none;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;position:relative;padding-bottom:4px}
+.contact-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--black);transition:width .3s}
+.contact-links a:hover::after{width:100%}
+
+/* FOOTER */
+footer{text-align:center;padding:40px;color:var(--light-gray);font-size:.7rem;letter-spacing:2px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.25,.1,.25,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  .featured{padding:0 16px 48px}
+  .cat-grid{grid-template-columns:1fr;padding:0 16px 60px;gap:16px}
+  .masonry{column-count:2;padding:0 16px 60px}
+  .about{grid-template-columns:1fr;padding:60px 24px;gap:32px}
+  .about-text{padding-right:0}
+  .quote{padding:60px 24px}
+  .contact{padding:60px 24px}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#" class="logo">Karina Zakharash</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1>Karina<br><em>Zakharash</em></h1>
+  <p class="hero-sub">Fashion & Editorial Photographer</p>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="featured reveal">
+  <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1600&q=80" alt="Featured" onload="this.classList.add('loaded')">
+</div>
+
+<section id="work">
+  <div class="cat-grid">
+    <div class="cat-card reveal">
+      <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&q=80" alt="">
+      <div class="label"><h3>Editorial</h3><span>12 projects</span></div>
+    </div>
+    <div class="cat-card reveal">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80" alt="">
+      <div class="label"><h3>Brands</h3><span>8 projects</span></div>
+    </div>
+    <div class="cat-card reveal">
+      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80" alt="">
+      <div class="label"><h3>Backstage</h3><span>15 projects</span></div>
+    </div>
+    <div class="cat-card reveal">
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&q=80" alt="">
+      <div class="label"><h3>Personal</h3><span>20 projects</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="quote reveal">
+  <div class="quote-line"></div>
+  <blockquote>"Every frame tells a story. My job is to make it unforgettable."</blockquote>
+</div>
+
+<div class="masonry">
+  <div class="masonry-item reveal"><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=600&q=80" alt=""></div>
+  <div class="masonry-item reveal"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80" alt=""></div>
+  <div class="masonry-item reveal"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&q=80" alt=""></div>
+  <div class="masonry-item reveal"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=600&q=80" alt=""></div>
+  <div class="masonry-item reveal"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&q=80" alt=""></div>
+  <div class="masonry-item reveal"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=600&q=80" alt=""></div>
+</div>
+
+<section id="about">
+  <div class="about">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80" alt="Karina">
+    </div>
+    <div class="about-text reveal">
+      <h2>About Karina</h2>
+      <p>Fashion and editorial photographer with a passion for creating timeless, cinematic imagery. Based in Ukraine, working worldwide.</p>
+      <p>My approach is rooted in simplicity and emotion. I believe the most powerful images are the ones that feel effortless — capturing authentic beauty in every frame.</p>
+      <p>Available for fashion editorials, brand campaigns, lookbooks, and portrait sessions.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact reveal">
+    <h2>Let's Work Together</h2>
+    <p>Available for worldwide bookings</p>
+    <div class="contact-links">
+      <a href="#">Instagram</a>
+      <a href="#">Telegram</a>
+      <a href="#">Email</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Karina Zakharash</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50)
+});
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karina Zakharash — Dark Couture</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--black:#0a0a0a;--white:#f5f5f5;--gold:#c9a055;--gold-light:#d4b06a;--gray:#888}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Montserrat',sans-serif;font-weight:300;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--black)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:24px 48px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(10,10,10,.9) 0%,transparent 100%);transition:background .3s}
+nav.scrolled{background:rgba(10,10,10,.95);backdrop-filter:blur(10px)}
+.logo{font-family:'Playfair Display',serif;font-size:1.3rem;letter-spacing:3px;text-transform:uppercase;color:var(--white);text-decoration:none}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+
+/* HERO */
+.hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1920&q=80') center/cover;filter:brightness(.4);transform:scale(1.1);animation:heroZoom 20s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+.hero-content{position:relative;z-index:2;text-align:center}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:400;letter-spacing:8px;text-transform:uppercase;margin-bottom:16px;opacity:0;animation:fadeUp .8s ease forwards .3s}
+.hero h1 span{display:block;font-size:clamp(1rem,2vw,1.4rem);color:var(--gold);letter-spacing:12px;margin-top:8px;font-family:'Montserrat',sans-serif;font-weight:300}
+.hero-line{width:60px;height:1px;background:var(--gold);margin:24px auto;opacity:0;animation:fadeUp .8s ease forwards .6s}
+.hero-btn{display:inline-block;padding:14px 40px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:.8rem;letter-spacing:3px;text-transform:uppercase;transition:all .4s;opacity:0;animation:fadeUp .8s ease forwards .9s}
+.hero-btn:hover{background:var(--gold);color:var(--black)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION TITLES */
+.section-title{text-align:center;padding:80px 0 48px;font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:400;letter-spacing:4px;text-transform:uppercase}
+.section-title::after{content:'';display:block;width:40px;height:1px;background:var(--gold);margin:16px auto 0}
+
+/* GALLERY */
+.gallery{padding:0 48px 80px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1400px;margin:0 auto}
+.gallery-item{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:pointer}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .6s ease;filter:grayscale(30%)}
+.gallery-item:hover img{transform:scale(1.08);filter:grayscale(0%)}
+.gallery-item::after{content:'';position:absolute;inset:0;border:0 solid var(--gold);transition:border-width .4s ease;pointer-events:none}
+.gallery-item:hover::after{border-width:2px}
+.gallery-item .overlay{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.8));transform:translateY(100%);transition:transform .4s ease}
+.gallery-item:hover .overlay{transform:translateY(0)}
+.overlay span{font-size:.75rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+
+/* CATEGORIES */
+.categories{display:flex;justify-content:center;gap:32px;padding:0 48px 48px;flex-wrap:wrap}
+.cat-btn{padding:10px 24px;border:1px solid #333;background:transparent;color:var(--gray);font-family:'Montserrat',sans-serif;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.cat-btn:hover,.cat-btn.active{border-color:var(--gold);color:var(--gold)}
+
+/* ABOUT */
+.about{max-width:1200px;margin:0 auto;padding:80px 48px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-img{position:relative}
+.about-img img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(20%)}
+.about-img::before{content:'';position:absolute;top:-16px;left:-16px;right:16px;bottom:16px;border:1px solid var(--gold);z-index:-1}
+.about-text h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:400;margin-bottom:24px;letter-spacing:2px}
+.about-text h2 span{color:var(--gold)}
+.about-text p{color:var(--gray);line-height:1.8;margin-bottom:16px;font-size:.9rem}
+.about-text .signature{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:1.3rem;margin-top:24px}
+
+/* STATS */
+.stats{display:flex;justify-content:center;gap:80px;padding:64px 48px;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;max-width:900px;margin:0 auto}
+.stat{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold)}
+.stat-label{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-top:8px}
+
+/* CONTACT */
+.contact{max-width:600px;margin:0 auto;padding:80px 48px;text-align:center}
+.contact p{color:var(--gray);margin-bottom:32px;line-height:1.8}
+.contact-links{display:flex;justify-content:center;gap:40px}
+.contact-links a{color:var(--white);text-decoration:none;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;padding-bottom:4px;border-bottom:1px solid transparent;transition:all .3s}
+.contact-links a:hover{color:var(--gold);border-color:var(--gold)}
+
+/* FOOTER */
+footer{text-align:center;padding:40px;color:#333;font-size:.7rem;letter-spacing:2px}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  .gallery{grid-template-columns:repeat(2,1fr);padding:0 16px 48px;gap:8px}
+  .about{grid-template-columns:1fr;padding:48px 24px;gap:32px}
+  .stats{flex-wrap:wrap;gap:40px;padding:48px 24px}
+  .contact{padding:48px 24px}
+  .categories{gap:12px;padding:0 16px 32px}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#" class="logo">Karina <span>Z.</span></a>
+  <ul class="nav-links">
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1>Karina Zakharash<span>Fashion Photographer</span></h1>
+    <div class="hero-line"></div>
+    <a href="#portfolio" class="hero-btn">View Portfolio</a>
+  </div>
+</section>
+
+<h2 class="section-title reveal" id="portfolio">Portfolio</h2>
+
+<div class="categories reveal">
+  <button class="cat-btn active">All</button>
+  <button class="cat-btn">Editorial</button>
+  <button class="cat-btn">Brands</button>
+  <button class="cat-btn">Backstage</button>
+  <button class="cat-btn">Personal</button>
+</div>
+
+<div class="gallery">
+  <div class="gallery-item reveal">
+    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80" alt="">
+    <div class="overlay"><span>Editorial</span></div>
+  </div>
+  <div class="gallery-item reveal">
+    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&q=80" alt="">
+    <div class="overlay"><span>Fashion</span></div>
+  </div>
+  <div class="gallery-item reveal">
+    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="">
+    <div class="overlay"><span>Brands</span></div>
+  </div>
+  <div class="gallery-item reveal">
+    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=600&q=80" alt="">
+    <div class="overlay"><span>Personal</span></div>
+  </div>
+  <div class="gallery-item reveal">
+    <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80" alt="">
+    <div class="overlay"><span>Editorial</span></div>
+  </div>
+  <div class="gallery-item reveal">
+    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&q=80" alt="">
+    <div class="overlay"><span>Backstage</span></div>
+  </div>
+  <div class="gallery-item reveal">
+    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=600&q=80" alt="">
+    <div class="overlay"><span>Fashion</span></div>
+  </div>
+  <div class="gallery-item reveal">
+    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&q=80" alt="">
+    <div class="overlay"><span>Brands</span></div>
+  </div>
+  <div class="gallery-item reveal">
+    <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=600&q=80" alt="">
+    <div class="overlay"><span>Personal</span></div>
+  </div>
+</div>
+
+<section id="about">
+  <h2 class="section-title reveal">About</h2>
+  <div class="about">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80" alt="Karina">
+    </div>
+    <div class="about-text reveal">
+      <h2>Hi, I'm <span>Karina</span></h2>
+      <p>Fashion and editorial photographer based in Ukraine. I specialize in creating bold, cinematic imagery that tells a story. My work has been featured in leading fashion publications.</p>
+      <p>I believe every frame should evoke emotion. Whether it's a brand campaign or a personal portrait session — I bring the same level of artistry and dedication to every shoot.</p>
+      <p>Available for fashion editorials, brand campaigns, lookbooks, and personal portrait sessions worldwide.</p>
+      <div class="signature">— Karina Zakharash</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats reveal">
+  <div class="stat">
+    <div class="stat-num">200+</div>
+    <div class="stat-label">Photoshoots</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">50+</div>
+    <div class="stat-label">Brands</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">5+</div>
+    <div class="stat-label">Years</div>
+  </div>
+</div>
+
+<section id="contact">
+  <h2 class="section-title reveal">Get in Touch</h2>
+  <div class="contact reveal">
+    <p>Interested in working together? Let's create something beautiful.</p>
+    <div class="contact-links">
+      <a href="#">Instagram</a>
+      <a href="#">Telegram</a>
+      <a href="#">Email</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Karina Zakharash. All rights reserved.</footer>
+
+<script>
+// Navbar scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50)
+});
+// Reveal on scroll
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+// Category buttons
+document.querySelectorAll('.cat-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  })
+});
+</script>
+</body>
+</html>
